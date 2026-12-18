@@ -1,0 +1,5 @@
+# 確認用のモック画像・使わなかった写真（手元だけ）
+reference/_*
+!reference/.gitkeep
+.DS_Store
+Thumbs.db
