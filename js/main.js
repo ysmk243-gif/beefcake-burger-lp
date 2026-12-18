@@ -1,7 +1,6 @@
 /* BEEFCAKE BURGER LP
    - メニューカード：PC はマウスで傾く／スマホはタップで傾いてから詳しい画面
-   - 詳しい画面・準備中画面（dialog）
-   - 種明かし①②の切り替え（?protein=1 / ?protein=2、?preview で切り替えボタン） */
+   - 詳しい画面・準備中画面（dialog） */
 (function () {
   'use strict';
 
@@ -132,41 +131,4 @@
       openDialog(soonModal, trigger);
     });
   });
-
-  /* ---------- 種明かし ①②の切り替え ---------- */
-  var protein = document.getElementById('protein');
-  var params = new URLSearchParams(location.search);
-
-  function setProtein(v) {
-    protein.classList.toggle('protein--left', v === '1');
-    protein.classList.toggle('protein--dim', v === '2');
-    document.querySelectorAll('.preview-switch button').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === v));
-    });
-  }
-
-  var initial = params.get('protein') === '2' ? '2' : '1';
-  setProtein(initial);
-
-  // ?preview、または <html data-preview> のとき（Claude のプレビューリンク用）に切り替えボタンを出す
-  if (params.has('preview') || document.documentElement.hasAttribute('data-preview')) {
-    var sw = document.createElement('div');
-    sw.className = 'preview-switch';
-    sw.setAttribute('role', 'group');
-    sw.setAttribute('aria-label', 'プレビュー：種明かしの見せ方');
-    sw.appendChild(el('span', '種明かし'));
-    ['1', '2'].forEach(function (v) {
-      var b = el('button', v === '1' ? '①' : '②');
-      b.type = 'button';
-      b.setAttribute('data-v', v);
-      b.setAttribute('aria-label', v === '1' ? '① 全部左寄せ' : '② 写真を暗く');
-      b.addEventListener('click', function () {
-        setProtein(v);
-        protein.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth' });
-      });
-      sw.appendChild(b);
-    });
-    body.appendChild(sw);
-    setProtein(initial);
-  }
 })();

@@ -100,6 +100,12 @@ button { font: inherit; }
   position: absolute; right: 40px; bottom: 40px;
   min-height: 64px; padding: 0 32px; font-size: 20px;
 }
+/* 注文ボタンの矢印の上に、ロゴのキャラクターを乗せる */
+.cta-arrow { position: relative; }
+.cta-mascot {
+  position: absolute; left: 50%; bottom: calc(100% + 15px); transform: translateX(-50%);
+  width: 60px; height: auto; pointer-events: none;
+}
 
 /* ---------- THIS IS BEEFCAKE ---------- */
 .vibe { background: #8A4E1A; padding: 72px 24px 96px; }
@@ -223,15 +229,7 @@ button { font: inherit; }
 .fat-badge__num { font-family: 'Lilita One', sans-serif; font-size: 58px; line-height: .9; }
 .protein__note { grid-column: 1 / -1; margin: 0; font-size: 14px; color: #E8D3B0; text-align: right; }
 
-/* ② 見本の配置のまま、写真全体を暗くする */
-.protein--dim .protein__shade {
-  background: linear-gradient(100deg, rgba(60, 28, 8, .75) 0%, rgba(60, 28, 8, .6) 45%, rgba(60, 28, 8, .55) 100%);
-}
-/* 45 の後ろの「g」が脂質の丸に隠れないように、丸を 45g の右下（下側）へ */
-.protein--dim .protein__nums { flex-direction: column; }
-.protein--dim .fat-badge { position: relative; right: auto; bottom: auto; align-self: flex-end; margin: 14px 2% 0 0; }
-
-/* ① 文字と数字を全部左に寄せて、右のバーガーを明るく見せる */
+/* 文字と数字を全部左に寄せて、右のバーガーを明るく見せる（はるとさんが①に決定） */
 .protein--left .protein__shade {
   background: linear-gradient(90deg, rgba(60, 28, 8, .55) 0%, rgba(60, 28, 8, .35) 40%, rgba(60, 28, 8, 0) 58%);
 }
@@ -372,18 +370,6 @@ button { font: inherit; }
 /* ---------- スマホ下の固定ボタン ---------- */
 .fixed-cta { display: none; }
 
-/* ---------- プレビュー用（?preview のときだけ） ---------- */
-.preview-switch {
-  position: fixed; left: 12px; top: 84px; z-index: 70; display: flex; gap: 6px; align-items: center;
-  background: #FFF1D6; border: 3px solid #5A2210; border-radius: 14px; padding: 6px 8px;
-  font-size: 13px; font-weight: 700;
-}
-.preview-switch button {
-  min-width: 44px; min-height: 36px; border-radius: 10px; border: 2px solid #5A2210;
-  background: #FFF1D6; color: #5A2210; cursor: pointer; font-weight: 700;
-}
-.preview-switch button[aria-pressed="true"] { background: #F5B82E; }
-
 /* =========================================================
    スマホ・タブレット（760px 以下）
    ========================================================= */
@@ -398,7 +384,8 @@ button { font: inherit; }
   .fvfoot { position: static; margin: 16px; }
   .hero__copy { position: relative; margin: 28px 22px 16px 16px; }
   .hero__sub { font-size: 18px; }
-  .hero__cta { position: static; margin: 16px; justify-content: center; min-height: 56px; font-size: 18px; }
+  .hero__cta { position: relative; right: auto; bottom: auto; margin: 56px 16px 16px; justify-content: center; min-height: 56px; font-size: 18px; }
+  .cta-mascot { width: 52px; bottom: calc(100% + 10px); }
 
   /* VIBE：2列で傾いた写真 */
   .vibe { padding: 56px 16px 80px; }
@@ -434,7 +421,7 @@ button { font: inherit; }
   .protein__big, .protein--left .protein__big { align-items: flex-start; gap: 6px; }
   .protein__label, .protein--left .protein__label { font-size: 20px; }
   .protein__45, .protein--left .protein__45 { font-size: 150px; -webkit-text-stroke: 3px #2E1006; }
-  .fat-badge, .protein--dim .fat-badge, .protein--left .fat-badge {
+  .fat-badge, .protein--left .fat-badge {
     position: relative; right: auto; bottom: auto; width: 110px; height: 110px; border-width: 4px; flex-shrink: 0;
   }
   .fat-badge__num, .protein--left .fat-badge__num { font-size: 38px; }
