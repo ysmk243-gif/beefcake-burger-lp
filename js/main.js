@@ -148,7 +148,8 @@
   var initial = params.get('protein') === '2' ? '2' : '1';
   setProtein(initial);
 
-  if (params.has('preview')) {
+  // ?preview、または <html data-preview> のとき（Claude のプレビューリンク用）に切り替えボタンを出す
+  if (params.has('preview') || document.documentElement.hasAttribute('data-preview')) {
     var sw = document.createElement('div');
     sw.className = 'preview-switch';
     sw.setAttribute('role', 'group');
