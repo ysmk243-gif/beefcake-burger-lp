@@ -25,6 +25,7 @@ button { font: inherit; }
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
 }
+.nowrap { display: inline-block; }
 .f-lilita { font-family: 'Lilita One', sans-serif; }
 .f-dela { font-family: 'Dela Gothic One', sans-serif; }
 
