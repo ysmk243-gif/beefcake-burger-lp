@@ -1,0 +1,507 @@
+/* =========================================================
+   BEEFCAKE BURGER LP
+   数値・色は design/ の完成見本から変えていない。
+   色：クラフト #E5BC6C／キャラメル #8A4E1A／こげ茶 #5A2210
+       マスタード #F5B82E／クリーム #FFF1D6
+   ========================================================= */
+
+/* ---------- 基本 ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body {
+  margin: 0;
+  background: #E5BC6C;
+  word-break: auto-phrase;
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  color: #5A2210;
+  overflow-x: clip;
+}
+a { color: #5A2210; }
+a:hover { color: #2E1006; }
+img { max-width: 100%; }
+button { font: inherit; }
+.page { position: relative; overflow-x: clip; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+.f-lilita { font-family: 'Lilita One', sans-serif; }
+.f-dela { font-family: 'Dela Gothic One', sans-serif; }
+
+/* 紙の白っぽいムラ：画面に貼りつけて、スクロールしても動かない */
+.paper-blot {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 60;
+}
+
+/* ジグザグの境目 */
+.zigzag { display: block; }
+
+/* ---------- 動き ---------- */
+@keyframes marq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.track { animation: marq 38s linear infinite; }
+.mview:hover .track, .mview.is-paused .track { animation-play-state: paused; }
+.btrack { animation: marq 22s linear infinite; }
+
+/* ---------- ボタン（共通） ---------- */
+.btn-pill {
+  display: flex; align-items: center; gap: 10px;
+  border-radius: 999px; background: #F5B82E; border: 4px solid #5A2210;
+  font-family: 'Dela Gothic One', sans-serif; text-decoration: none; color: #5A2210;
+  cursor: pointer;
+}
+.btn-pill--lg { min-height: 64px; padding: 0 36px; font-size: 20px; }
+
+/* ---------- ヘッダー ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 40;
+  background: #E5BC6C; border-bottom: 3px solid #5A2210;
+}
+.site-header__inner {
+  max-width: 1360px; margin: 0 auto; padding: 10px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo__text { display: flex; flex-direction: column; line-height: .9; font-family: 'Lilita One', sans-serif; }
+.logo__beef { font-size: 26px; color: #5A2210; }
+.logo__burger { font-size: 16px; color: #F5B82E; -webkit-text-stroke: 1px #5A2210; letter-spacing: .04em; }
+.navl { display: flex; gap: 28px; font-family: 'Lilita One', sans-serif; font-size: 18px; letter-spacing: .04em; }
+.navl a { text-decoration: none; }
+.header-cta {
+  display: flex; align-items: center; min-height: 44px; padding: 0 22px;
+  border-radius: 999px; background: #F5B82E; border: 3px solid #5A2210;
+  font-family: 'Dela Gothic One', sans-serif; font-size: 15px; text-decoration: none; color: #5A2210;
+  cursor: pointer;
+}
+
+/* ---------- ファーストビュー ---------- */
+.hero { position: relative; min-height: 900px; overflow: hidden; }
+.hero__words {
+  display: flex; flex-direction: column; align-items: center; padding-top: 28px;
+  font-family: 'Lilita One', sans-serif; font-size: clamp(100px, 19vw, 290px); line-height: .86;
+  color: #5A2210; white-space: nowrap; letter-spacing: -.01em;
+}
+.hero__words .is-outline { color: #F5B82E; -webkit-text-stroke: 4px #5A2210; }
+.burgerslot {
+  position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%);
+  width: min(84vw, 1120px); aspect-ratio: 16 / 10; z-index: 3;
+  display: flex; align-items: center; justify-content: center;
+}
+.burgerslot img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.fvfoot { z-index: 4; }
+.hero__copy {
+  position: absolute; left: 40px; bottom: 32px;
+  background: #8A4E1A; color: #FFF1D6; padding: 16px 22px; border-radius: 6px;
+  transform: rotate(-2deg); display: flex; flex-direction: column; gap: 6px;
+}
+.hero__catch { margin: 0; font-family: 'Lilita One', sans-serif; font-size: clamp(26px, 3.4vw, 48px); line-height: 1; }
+.hero__sub { margin: 0; font-family: 'Dela Gothic One', sans-serif; font-size: 22px; color: #F5B82E; }
+.hero__cta {
+  position: absolute; right: 40px; bottom: 40px;
+  min-height: 64px; padding: 0 32px; font-size: 20px;
+}
+
+/* ---------- THIS IS BEEFCAKE ---------- */
+.vibe { background: #8A4E1A; padding: 72px 24px 96px; }
+.vibe__inner { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 40px; }
+.sec-head { text-align: center; display: flex; flex-direction: column; gap: 8px; }
+.vibe__title { margin: 0; font-family: 'Lilita One', sans-serif; font-size: clamp(48px, 7vw, 96px); line-height: .9; color: #F5B82E; }
+.vibe__lead { margin: 0; font-family: 'Dela Gothic One', sans-serif; font-size: 20px; color: #FFF1D6; }
+.vibe__grid {
+  position: relative; width: 100%; display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 20px; align-items: center;
+}
+.vibe-photo { margin: 0; border: 8px solid #FFF1D6; background: #7A3A1C; overflow: hidden; }
+.vibe-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vibe-photo--1 { height: 280px; transform: rotate(-5deg); }
+.vibe-photo--2 { height: 320px; transform: rotate(4deg) translateY(20px); background: #8A4A24; }
+.vibe-photo--3 { height: 260px; transform: rotate(-3deg); background: #6A3A20; }
+.vibe-photo--4 { height: 300px; transform: rotate(6deg) translateY(-10px); }
+.vibe-photo--5 { height: 270px; transform: rotate(-7deg) translateY(16px); background: #8A4A24; }
+.vibe__sticker {
+  position: absolute; top: -26px; left: 38%; transform: rotate(-12deg);
+  background: #F5B82E; color: #5A2210; font-family: 'Lilita One', sans-serif; font-size: 28px;
+  padding: 6px 16px; border: 3px solid #5A2210; z-index: 2;
+}
+
+/* ---------- バーガー形の流れる帯 ---------- */
+.bun-band { padding: 56px 0 24px; display: flex; flex-direction: column; align-items: center; }
+.bun-band__top {
+  width: min(92%, 1100px); height: 46px; background: #E8A24E;
+  border: 4px solid #5A2210; border-bottom: none; border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+.bun-band__belt {
+  width: 100%; overflow: hidden; background: #F5B82E;
+  border-top: 4px solid #5A2210; border-bottom: 4px solid #5A2210; padding: 12px 0;
+}
+.btrack {
+  display: flex; width: max-content; font-family: 'Lilita One', sans-serif;
+  font-size: 30px; color: #5A2210; white-space: nowrap;
+}
+.btrack span { padding-right: 28px; }
+.bun-band__bottom {
+  width: min(92%, 1100px); height: 34px; background: #E8A24E;
+  border: 4px solid #5A2210; border-top: none; border-radius: 0 0 40% 40% / 0 0 100% 100%;
+}
+
+/* ---------- MENU ---------- */
+.menu { position: relative; padding: 40px 0 120px; overflow: hidden; }
+.menu__bgword {
+  position: absolute; top: 0; left: 0; right: 0; text-align: center;
+  font-family: 'Lilita One', sans-serif; font-size: clamp(160px, 30vw, 440px); line-height: .85;
+  color: rgba(90, 34, 16, .13); white-space: nowrap;
+}
+.menu__head {
+  position: relative; max-width: 1200px; margin: 0 auto; padding: 110px 24px 40px;
+  text-align: center; display: flex; flex-direction: column; gap: 10px;
+}
+.sec-title { margin: 0; font-family: 'Lilita One', sans-serif; font-size: clamp(44px, 6vw, 80px); line-height: .95; color: #5A2210; }
+.sec-lead { margin: 0; font-family: 'Dela Gothic One', sans-serif; font-size: 18px; }
+.mview { position: relative; overflow: hidden; padding: 30px 0 40px; }
+.track { display: flex; width: max-content; }
+
+.cw { position: relative; width: 340px; height: 430px; margin-right: 36px; flex-shrink: 0; }
+.cw .back { position: absolute; inset: 0; border-radius: 28px; background: var(--fg); }
+.cw .card {
+  position: absolute; inset: 0; border-radius: 28px; border: 4px solid #5A2210;
+  background: var(--bg); color: var(--fg); padding: 22px 22px 20px;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  cursor: pointer; font: inherit; text-align: center;
+}
+.cw .card, .cw .back { transition: transform .35s cubic-bezier(.2, .8, .2, 1.2); }
+/* マウスがある端末：乗せると傾く */
+@media (hover: hover) {
+  .cw:hover .card { transform: rotate(-6deg) translateY(-10px); }
+  .cw:hover .back { transform: rotate(5deg) translate(14px, 8px); }
+}
+/* キーボードで選んだとき／スマホでタップしたとき */
+.cw .card:focus-visible, .cw.is-tilted .card { transform: rotate(-6deg) translateY(-10px); }
+.cw:focus-within .back, .cw.is-tilted .back { transform: rotate(5deg) translate(14px, 8px); }
+.card__tag { font-size: 12px; letter-spacing: .18em; font-weight: 700; }
+.card__name { font-family: 'Lilita One', sans-serif; font-size: 44px; line-height: .9; position: relative; z-index: 1; }
+.card__photo { width: 230px; height: 200px; object-fit: contain; margin-top: -30px; position: relative; z-index: 2; display: block; }
+.card__foot { width: 100%; display: flex; align-items: center; justify-content: space-between; }
+.card__price { font-family: 'Lilita One', sans-serif; font-size: 30px; }
+.card__plus {
+  width: 48px; height: 48px; border-radius: 14px; background: var(--fg); color: var(--bg);
+  display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 700;
+}
+
+/* ---------- 種明かし SURPRISE INSIDE ---------- */
+.protein { position: relative; min-height: 780px; overflow: hidden; background: #8A4E1A; color: #FFF1D6; }
+.protein__photo { position: absolute; inset: 0; margin: 0; background: #A8682E; }
+.protein__photo img { width: 100%; height: 100%; object-fit: cover; object-position: right center; display: block; }
+.protein__shade {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(100deg, rgba(138, 78, 26, .92) 0%, rgba(138, 78, 26, .7) 45%, rgba(138, 78, 26, .2) 100%);
+}
+.protein__grid {
+  position: relative; max-width: 1280px; margin: 0 auto; padding: 110px 32px 120px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+  gap: 40px; align-items: center;
+}
+.protein__text { display: flex; flex-direction: column; gap: 20px; }
+.protein__kicker { margin: 0; font-family: 'Lilita One', sans-serif; font-size: 24px; letter-spacing: .14em; color: #F5B82E; }
+.protein__title { margin: 0; font-family: 'Dela Gothic One', sans-serif; font-size: clamp(40px, 5.4vw, 76px); line-height: 1.25; }
+.protein__lead { margin: 0; font-size: 18px; line-height: 1.8; color: #F3E2C4; }
+.protein__nums { position: relative; display: flex; align-items: center; justify-content: center; min-height: 420px; }
+.protein__big { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.protein__label { font-family: 'Lilita One', sans-serif; font-size: 30px; letter-spacing: .2em; color: #FFF1D6; }
+.protein__label small { font-family: 'Dela Gothic One', sans-serif; font-size: 18px; letter-spacing: 0; }
+.protein__45 {
+  font-family: 'Lilita One', sans-serif; font-size: clamp(200px, 26vw, 380px); line-height: .8;
+  color: #F5B82E; -webkit-text-stroke: 5px #2E1006;
+}
+.protein__45 small { font-size: .38em; }
+.fat-badge {
+  position: absolute; right: 2%; bottom: 0; width: 170px; height: 170px; border-radius: 50%;
+  background: #FFF1D6; border: 5px solid #5A2210; color: #5A2210; transform: rotate(12deg);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+}
+.fat-badge__label { font-family: 'Dela Gothic One', sans-serif; font-size: 16px; }
+.fat-badge__num { font-family: 'Lilita One', sans-serif; font-size: 58px; line-height: .9; }
+.protein__note { grid-column: 1 / -1; margin: 0; font-size: 14px; color: #E8D3B0; text-align: right; }
+
+/* ② 見本の配置のまま、写真全体を暗くする */
+.protein--dim .protein__shade {
+  background: linear-gradient(100deg, rgba(60, 28, 8, .75) 0%, rgba(60, 28, 8, .6) 45%, rgba(60, 28, 8, .55) 100%);
+}
+/* 45 の後ろの「g」が脂質の丸に隠れないように、丸を 45g の右下（下側）へ */
+.protein--dim .protein__nums { flex-direction: column; }
+.protein--dim .fat-badge { position: relative; right: auto; bottom: auto; align-self: flex-end; margin: 14px 2% 0 0; }
+
+/* ① 文字と数字を全部左に寄せて、右のバーガーを明るく見せる */
+.protein--left .protein__shade {
+  background: linear-gradient(90deg, rgba(60, 28, 8, .55) 0%, rgba(60, 28, 8, .35) 40%, rgba(60, 28, 8, 0) 58%);
+}
+.protein--left .protein__grid { grid-template-columns: minmax(0, 600px) 1fr; }
+.protein--left .protein__title { font-size: clamp(36px, 4.2vw, 60px); white-space: nowrap; }
+.protein--left .protein__nums {
+  grid-column: 1; grid-row: 2; min-height: 0; justify-content: flex-start; align-items: flex-end; gap: 28px;
+}
+.protein--left .protein__big { align-items: flex-start; gap: 6px; }
+.protein--left .protein__label { font-size: 22px; }
+.protein--left .protein__label small { font-size: 15px; }
+.protein--left .protein__45 { font-size: 200px; -webkit-text-stroke: 4px #2E1006; }
+.protein--left .fat-badge { position: relative; right: auto; bottom: auto; width: 130px; height: 130px; border-width: 4px; flex-shrink: 0; }
+.protein--left .fat-badge__label { font-size: 14px; }
+.protein--left .fat-badge__num { font-size: 46px; }
+.protein--left .protein__note { grid-column: 1; text-align: left; color: #F3E2C4; }
+
+/* ---------- HOW WE BUILD IT ---------- */
+.build { padding: 88px 24px 72px; }
+.build__inner { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.build__title { margin: 0; font-family: 'Lilita One', sans-serif; font-size: clamp(44px, 6vw, 80px); line-height: .95; text-align: center; }
+.build__lead { margin: 0 0 40px; font-family: 'Dela Gothic One', sans-serif; font-size: 18px; text-align: center; }
+.build__stack { width: 100%; display: flex; flex-direction: column-reverse; }
+.brow { display: grid; grid-template-columns: minmax(0, 1fr) 420px minmax(0, 1fr); align-items: center; }
+.brow--start { align-items: end; }
+.build-photo { margin: 0; display: flex; align-items: center; justify-content: center; }
+/* 4枚とも同じ横幅にして、重ねると1個のバーガーに見えるようにする */
+.build-photo img { width: 360px; height: auto; display: block; }
+.build__start { margin: 0 0 14px 24px; font-family: 'Lilita One', sans-serif; font-size: 22px; letter-spacing: .08em; color: #8A4A24; }
+.btxt { display: flex; flex-direction: column; gap: 6px; }
+.btxt--l { text-align: right; padding-right: 28px; border-right: 3px dashed #5A2210; }
+.btxt--r { padding-left: 28px; border-left: 3px dashed #5A2210; }
+.btxt__en { font-family: 'Lilita One', sans-serif; font-size: 44px; line-height: 1; color: #9E2A14; }
+.band-title {
+  margin: 0; font-family: 'Zen Kaku Gothic New', sans-serif; font-weight: 700; letter-spacing: .04em;
+  font-size: 24px; line-height: 1.4; background: #8A4E1A; color: #FFF1D6; padding: 6px 14px; border-radius: 6px;
+}
+.btxt--l .band-title { align-self: flex-end; }
+.btxt--r .band-title { align-self: flex-start; }
+.btxt p { margin: 0; font-size: 17px; line-height: 1.8; }
+.build__done { display: flex; justify-content: center; padding-bottom: 8px; }
+.build__done-badge {
+  transform: rotate(-8deg); background: #F5B82E; border: 4px solid #5A2210; padding: 8px 24px;
+  display: flex; align-items: center; gap: 12px;
+}
+.build__done-en { font-family: 'Lilita One', sans-serif; font-size: 40px; line-height: 1; }
+.build__done-ja { font-family: 'Dela Gothic One', sans-serif; font-size: 16px; }
+
+/* ---------- HOW TO TAKEOUT ---------- */
+.takeout { padding: 56px 24px 96px; }
+.takeout__inner { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; align-items: center; }
+.takeout__steps { width: 100%; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 12px; }
+.tstep { flex: 1 1 240px; max-width: 300px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.tstep__icon {
+  width: 150px; height: 150px; border-radius: 50%; background: #F5B82E; border: 5px solid #5A2210;
+  display: flex; align-items: center; justify-content: center;
+}
+.tstep__en { font-family: 'Lilita One', sans-serif; font-size: 40px; line-height: 1; color: #5A2210; }
+.tstep p { margin: 0; font-size: 17px; line-height: 1.8; }
+.tkarrow { flex-shrink: 0; margin-top: 63px; }
+
+/* ---------- SHOP ---------- */
+.shop { padding: 0 24px 96px; }
+.shop__inner {
+  max-width: 1200px; margin: 0 auto; display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 32px; align-items: stretch;
+}
+.shop__map {
+  min-height: 320px; background: #C9A06A; border: 4px solid #5A2210; border-radius: 24px;
+  display: flex; align-items: center; justify-content: center; font-size: 15px; color: #5A2210;
+}
+.shop__info { display: flex; flex-direction: column; gap: 20px; }
+.shop__title { margin: 0; font-family: 'Lilita One', sans-serif; font-size: clamp(44px, 6vw, 72px); line-height: .95; }
+.shop__list { margin: 0; display: flex; flex-direction: column; }
+.shop__list div { display: flex; gap: 20px; padding: 14px 0; border-top: 2px solid #5A2210; }
+.shop__list div:last-child { border-bottom: 2px solid #5A2210; }
+.shop__list dt { width: 96px; flex-shrink: 0; font-family: 'Dela Gothic One', sans-serif; font-size: 15px; }
+.shop__list dd { margin: 0; font-size: 16px; line-height: 1.7; }
+
+/* ---------- フッター ---------- */
+.site-footer {
+  background: #8A4E1A; color: #FFF1D6; padding: 72px 24px 40px;
+  display: flex; flex-direction: column; align-items: center; gap: 36px; overflow: hidden;
+}
+.site-footer__logo { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.site-footer__words {
+  margin: 0; font-family: 'Lilita One', sans-serif; font-size: clamp(80px, 15vw, 230px);
+  line-height: .85; white-space: nowrap; text-align: center;
+}
+.site-footer__words span { color: #F5B82E; }
+.site-footer .btn-pill { border-color: #FFF1D6; }
+.site-footer__copy { margin: 0; font-size: 13px; color: #E8D3B0; }
+
+/* ---------- 詳細画面・準備中画面（dialog） ---------- */
+.modal {
+  padding: 0; border: none; background: transparent; max-width: none; max-height: none;
+  width: 100%; height: 100%; color: #5A2210; overflow: hidden;
+}
+.modal::backdrop { background: rgba(46, 16, 6, .6); }
+.modal[open] { display: flex; align-items: center; justify-content: center; padding: 20px; }
+.modal__bg { position: absolute; inset: 0; background: transparent; border: none; cursor: pointer; }
+.modal__box {
+  position: relative; width: min(560px, 100%); max-height: 88vh; overflow: auto;
+  background: #FFF1D6; border: 4px solid #5A2210; border-radius: 28px; padding: 24px 28px 32px;
+  display: flex; flex-direction: column; gap: 18px;
+}
+.modal__close {
+  position: sticky; top: 0; align-self: flex-end; width: 48px; height: 48px; border-radius: 14px;
+  border: none; background: #8A4E1A; color: #FFF1D6; font-size: 26px; cursor: pointer; z-index: 2;
+}
+.modal__visual { margin-top: -50px; border-radius: 20px; display: flex; align-items: center; justify-content: center; padding: 28px; }
+.modal__visual img { width: 260px; height: 226px; object-fit: contain; display: block; }
+.modal__names { display: flex; flex-direction: column; gap: 4px; }
+.modal__name { margin: 0; font-family: 'Lilita One', sans-serif; font-size: 44px; line-height: .95; font-weight: 400; }
+.modal__kana { font-family: 'Dela Gothic One', sans-serif; font-size: 18px; }
+.modal__price { margin: 0; font-family: 'Lilita One', sans-serif; font-size: 36px; color: #B8401E; }
+.modal__price small { font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 14px; font-weight: 700; }
+.nut { margin: 0; background: #FFFFFF; border-radius: 18px; padding: 6px 22px; }
+.nut div { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid #E8DCC6; }
+.nut dt { font-size: 15px; }
+.nut dd { margin: 0; font-family: 'Lilita One', sans-serif; font-size: 26px; color: #5A2210; }
+.nut dd.is-protein { color: #B8401E; }
+.modal__desc { margin: 0; font-size: 16px; line-height: 1.8; }
+.modal__block { display: flex; flex-direction: column; gap: 8px; }
+.modal__block h3 { margin: 0; font-family: 'Dela Gothic One', sans-serif; font-size: 18px; font-weight: 400; }
+.modal__ing { margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.9; }
+.modal__alg { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.modal__alg li { background: #FFFFFF; border-radius: 12px; padding: 8px 16px; font-size: 14px; }
+.modal__order {
+  display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 999px;
+  background: #F5B82E; border: 4px solid #5A2210; font-family: 'Dela Gothic One', sans-serif; font-size: 18px;
+  text-decoration: none; color: #5A2210; cursor: pointer;
+}
+.modal--soon .modal__box { width: min(440px, 100%); text-align: center; padding: 24px 28px 28px; }
+.soon__title { margin: 0; font-family: 'Dela Gothic One', sans-serif; font-size: 22px; font-weight: 400; }
+.soon__text { margin: 0; font-size: 16px; line-height: 1.8; text-align: left; }
+
+/* ---------- スマホ下の固定ボタン ---------- */
+.fixed-cta { display: none; }
+
+/* ---------- プレビュー用（?preview のときだけ） ---------- */
+.preview-switch {
+  position: fixed; left: 12px; top: 84px; z-index: 70; display: flex; gap: 6px; align-items: center;
+  background: #FFF1D6; border: 3px solid #5A2210; border-radius: 14px; padding: 6px 8px;
+  font-size: 13px; font-weight: 700;
+}
+.preview-switch button {
+  min-width: 44px; min-height: 36px; border-radius: 10px; border: 2px solid #5A2210;
+  background: #FFF1D6; color: #5A2210; cursor: pointer; font-weight: 700;
+}
+.preview-switch button[aria-pressed="true"] { background: #F5B82E; }
+
+/* =========================================================
+   スマホ・タブレット（760px 以下）
+   ========================================================= */
+@media (max-width: 760px) {
+  .navl { display: none; }
+  .header-cta { padding: 0 16px; font-size: 14px; }
+
+  /* FV：大きな文字 → バーガー → コピー → ボタン が重ならないように */
+  .hero { min-height: 0; padding-bottom: 8px; }
+  .hero__words { font-size: 21vw; }
+  .burgerslot { top: 33%; width: 92vw; }
+  .fvfoot { position: static; margin: 16px; }
+  .hero__copy { position: relative; margin: 28px 22px 16px 16px; }
+  .hero__sub { font-size: 18px; }
+  .hero__cta { position: static; margin: 16px; justify-content: center; min-height: 56px; font-size: 18px; }
+
+  /* VIBE：2列で傾いた写真 */
+  .vibe { padding: 56px 16px 80px; }
+  .vibe__lead { font-size: 17px; }
+  .vibe__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+  .vibe-photo { border-width: 6px; }
+  .vibe-photo--1 { height: 200px; }
+  .vibe-photo--2 { height: 220px; }
+  .vibe-photo--3 { height: 190px; }
+  .vibe-photo--4 { height: 210px; }
+  .vibe-photo--5 { height: 200px; grid-column: 1 / -1; width: 70%; justify-self: center; }
+  .vibe__sticker { font-size: 22px; left: 30%; top: -20px; }
+
+  .btrack { font-size: 24px; }
+
+  /* MENU：カードは画面に1.1枚くらい */
+  .menu { padding-bottom: 72px; }
+  .menu__head { padding: 90px 20px 24px; }
+  .sec-lead { font-size: 16px; }
+  .cw { width: 300px; height: 400px; margin-right: 24px; }
+  .card__name { font-size: 40px; }
+  .card__photo { width: 210px; height: 190px; }
+
+  /* 種明かし：縦1列（文字 → 45g → 脂質の丸） */
+  .protein { min-height: 0; }
+  .protein__photo img { object-position: 70% center; }
+  .protein__grid, .protein--left .protein__grid { grid-template-columns: minmax(0, 1fr); padding: 72px 20px 80px; gap: 24px; }
+  .protein__title, .protein--left .protein__title { font-size: 34px; white-space: normal; }
+  .protein__lead { font-size: 16px; }
+  .protein__nums, .protein--left .protein__nums {
+    grid-column: 1; grid-row: auto; min-height: 0; justify-content: flex-start; align-items: flex-end; gap: 16px;
+  }
+  .protein__big, .protein--left .protein__big { align-items: flex-start; gap: 6px; }
+  .protein__label, .protein--left .protein__label { font-size: 20px; }
+  .protein__45, .protein--left .protein__45 { font-size: 150px; -webkit-text-stroke: 3px #2E1006; }
+  .fat-badge, .protein--dim .fat-badge, .protein--left .fat-badge {
+    position: relative; right: auto; bottom: auto; width: 110px; height: 110px; border-width: 4px; flex-shrink: 0;
+  }
+  .fat-badge__num, .protein--left .fat-badge__num { font-size: 38px; }
+  .fat-badge__label, .protein--left .fat-badge__label { font-size: 13px; }
+  .protein__note, .protein--left .protein__note { grid-column: 1; text-align: left; }
+  .protein--left .protein__shade {
+    background: linear-gradient(180deg, rgba(60, 28, 8, .7) 0%, rgba(60, 28, 8, .6) 60%, rgba(60, 28, 8, .45) 100%);
+  }
+
+  /* HOW WE BUILD IT：写真 → 説明 の縦並び */
+  .build { padding: 64px 16px 56px; }
+  .brow { grid-template-columns: minmax(0, 1fr); }
+  .brow > div:empty { display: none; }
+  .btxt { border: none !important; padding: 12px 0 !important; text-align: center !important; order: 2; align-items: center; }
+  .btxt .band-title { align-self: center; font-size: 20px; }
+  .btxt p { font-size: 16px; }
+  .btxt__en { font-size: 36px; }
+  .build-photo { max-width: 340px; margin: 0 auto; }
+  .build-photo img { width: 280px; }
+  .build__start { margin: 8px 0 0; text-align: center; order: 3; }
+  .build__title { font-size: 40px; }
+  .build__done { padding: 8px 0 16px; }
+  .build__done-badge { padding: 8px 16px; gap: 8px; white-space: nowrap; }
+  .build__done-en { font-size: 32px; }
+  .build__done-ja { font-size: 14px; }
+
+  /* TAKEOUT */
+  .takeout { padding: 48px 20px 80px; }
+  .tkarrow { transform: rotate(90deg); margin: 34px 0 !important; }
+  .band-title { font-size: 20px; }
+  .tstep p { font-size: 16px; }
+  .btn-pill--lg { padding: 0 28px; font-size: 18px; }
+
+  /* SHOP */
+  .shop { padding: 0 20px 80px; }
+  .shop__map { min-height: 220px; }
+  .shop__list dt { width: 80px; }
+
+  /* フッター：固定ボタンの分だけ下に余白 */
+  .site-footer { padding: 56px 20px 112px; }
+
+  /* 詳細画面 */
+  .modal[open] { padding: 12px; }
+  .modal__box { padding: 20px 20px 28px; max-height: 92vh; }
+  .modal__visual img { width: 220px; height: 190px; }
+  .modal__name { font-size: 38px; }
+
+  /* 画面の下に固定の「ネットで注文する」 */
+  .fixed-cta {
+    display: flex; justify-content: center; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(229, 188, 108, .96); border-top: 3px solid #5A2210;
+  }
+  .fixed-cta .btn-pill { width: 100%; max-width: 420px; min-height: 56px; justify-content: center; font-size: 18px; }
+  body.is-modal-open .fixed-cta { display: none; }
+}
+
+/* =========================================================
+   OS の「視差効果を減らす」がオンのとき：動きを止める
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .track, .btrack { animation: none; }
+  .cw .card, .cw .back { transition: none; }
+  /* 自動で流れない代わりに、指やスクロールで横に動かして全カードを見られる */
+  .mview { overflow-x: auto; scroll-snap-type: x proximity; }
+  .cw { scroll-snap-align: center; }
+  .cw.is-clone { display: none; }
+  .track { padding: 0 24px; }
+}
