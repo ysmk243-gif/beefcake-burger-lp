@@ -6,11 +6,15 @@
    ========================================================= */
 
 /* ---------- 基本 ---------- */
+/* クラフト色。スマホは画面が鮮やかに出てからし色に見えるので、灰色寄りの茶色にする */
+:root { --kraft: #E5BC6C; --kraft-rgb: 229, 188, 108; }
+@media (max-width: 760px) { :root { --kraft: #CAA472; --kraft-rgb: 202, 164, 114; } }
+[fill="#E5BC6C"] { fill: var(--kraft); }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 body {
   margin: 0;
-  background: #E5BC6C;
+  background: var(--kraft);
   word-break: auto-phrase;
   line-break: strict;  /* 「ー」や小さい「ッ」で行が始まらないように */
   font-family: 'Zen Kaku Gothic New', sans-serif;
@@ -61,7 +65,7 @@ button { font: inherit; }
 /* ---------- ヘッダー ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 40;
-  background: #E5BC6C; border-bottom: 3px solid #5A2210;
+  background: var(--kraft); border-bottom: 3px solid #5A2210;
 }
 .site-header__inner {
   max-width: 1360px; margin: 0 auto; padding: 10px 24px;
@@ -499,7 +503,7 @@ button { font: inherit; }
   .fixed-cta {
     display: flex; justify-content: center; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
     padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-    background: rgba(229, 188, 108, .96); border-top: 3px solid #5A2210;
+    background: rgba(var(--kraft-rgb), .96); border-top: 3px solid #5A2210;
   }
   .fixed-cta .btn-pill { width: 100%; max-width: 420px; min-height: 56px; justify-content: center; font-size: 18px; }
   body.is-modal-open .fixed-cta { display: none; }
