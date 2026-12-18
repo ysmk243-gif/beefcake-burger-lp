@@ -6,7 +6,7 @@
 
   /* ---------- メニューのデータ（値段・栄養・アレルギーは仮） ---------- */
   var ITEMS = [
-    { name: 'THE BEEFCAKE', kana: 'ザ・ビーフケーキ', bg: '#D9472B', photo: 'menu-beefcake', price: '¥1,500', kcal: 550, p: 45, f: 18, c: 52,
+    { name: 'THE BEEFCAKE', kana: 'ザ・ビーフケーキ', bg: '#C43D22', photo: 'menu-beefcake', price: '¥1,500', kcal: 550, p: 45, f: 18, c: 52,
       desc: '赤身ビーフを鉄板で押しつぶして焼いた、2枚重ね。香ばしさと肉汁で、かぶりついた瞬間に「肉！」がくる看板バーガー。',
       ing: ['赤身ビーフパティ×2', 'トマト', '玉ねぎ', 'ピクルス', 'スモーキーソース'], alg: ['小麦', '卵', '乳', '牛肉', '大豆'] },
     { name: 'CHEESE PUMP', kana: 'チーズパンプ', bg: '#F5B82E', photo: 'menu-cheese', price: '¥1,400', kcal: 510, p: 40, f: 16, c: 51,
@@ -131,4 +131,15 @@
       openDialog(soonModal, trigger);
     });
   });
+
+  /* ---------- 流れる動きを止める／動かすボタン ---------- */
+  var motionBtn = document.querySelector('[data-motion-toggle]');
+  if (motionBtn) {
+    motionBtn.addEventListener('click', function () {
+      var stopped = document.body.classList.toggle('is-motion-stopped');
+      motionBtn.setAttribute('aria-pressed', stopped ? 'true' : 'false');
+      motionBtn.querySelector('.motion-toggle__icon').textContent = stopped ? '▶' : '❚❚';
+      motionBtn.querySelector('.motion-toggle__text').textContent = stopped ? '動かす' : '動きを止める';
+    });
+  }
 })();

@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&amp;family=Dela+Gothic+One&amp;family=Zen+Kaku+Gothic+New:wght@500;700&amp;display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/img/hero-burger.webp" type="image/webp">
+<link rel="preload" as="image" href="assets/img/hero-burger.webp" imagesrcset="assets/img/hero-burger-1000.webp 1000w, assets/img/hero-burger.webp 1586w" imagesizes="(max-width: 760px) 92vw, min(84vw, 1120px)" type="image/webp">
 <link rel="stylesheet" href="css/style.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -33,7 +33,7 @@
 <nav class="navl" aria-label="ページ内メニュー">
 <a href="#menu">MENU</a><a href="#vibe">VIBE</a><a href="#takeout">TAKEOUT</a><a href="#shop">SHOP</a>
 </nav>
-<a class="header-cta" href="#takeout" data-order>テイクアウト注文</a>
+<button class="header-cta" type="button" data-order aria-haspopup="dialog">テイクアウト注文</button>
 </div>
 </header>
 
@@ -45,13 +45,13 @@
 </div>
 <h1 class="sr-only">BEEFCAKE BURGER</h1>
 <div class="burgerslot">
-<img src="assets/img/hero-burger.webp" width="1586" height="992" alt="肉汁とソースがツヤツヤの、パティ2枚重ねのスマッシュバーガー" fetchpriority="high">
+<img src="assets/img/hero-burger.webp" srcset="assets/img/hero-burger-1000.webp 1000w, assets/img/hero-burger.webp 1586w" sizes="(max-width: 760px) 92vw, min(84vw, 1120px)" width="1586" height="992" alt="肉汁とソースがツヤツヤの、パティ2枚重ねのスマッシュバーガー" fetchpriority="high">
 </div>
 <div class="hero__copy fvfoot">
 <p class="hero__catch">SMASHED. STACKED.<br>SERIOUSLY BEEFY.</p>
 <p class="hero__sub">がっつり肉を、テイクアウトで。</p>
 </div>
-<a class="hero__cta btn-pill fvfoot" href="#takeout" data-order>テイクアウト注文 <span class="cta-arrow"><span aria-hidden="true">→</span><svg viewBox="0 0 100 92" class="cta-mascot" width="60" height="55" aria-hidden="true" focusable="false"><path d="M20 45 Q20 15 50 15 Q80 15 80 45 Z" fill="#5A2210"></path><path d="M20 47 H80 V52 Q72 52 70 60 Q68 52 60 52 H40 Q36 52 34 58 Q32 52 20 52Z" fill="#F5B82E"></path><rect x="18" y="53" width="64" height="9" rx="4" fill="#5A2210"></rect><path d="M22 64 H78 Q78 76 66 76 H34 Q22 76 22 64Z" fill="#5A2210"></path><g fill="none" stroke="#5A2210" stroke-width="8" stroke-linecap="round"><path d="M20 50 Q6 50 7 34"></path><path d="M80 50 Q94 50 93 34"></path><path d="M40 76 L38 88"></path><path d="M60 76 L62 88"></path></g><g fill="#5A2210"><circle cx="11" cy="42" r="6"></circle><circle cx="89" cy="42" r="6"></circle><circle cx="7" cy="28" r="6"></circle><circle cx="93" cy="28" r="6"></circle></g><g fill="#E5BC6C"><ellipse cx="40" cy="28" rx="2.5" ry="1.5"></ellipse><ellipse cx="52" cy="23" rx="2.5" ry="1.5"></ellipse><ellipse cx="62" cy="31" rx="2.5" ry="1.5"></ellipse></g></svg></span></a>
+<button class="hero__cta btn-pill fvfoot" type="button" data-order aria-haspopup="dialog">テイクアウト注文 <span class="cta-arrow"><span aria-hidden="true">→</span><svg viewBox="0 0 100 92" class="cta-mascot" width="60" height="55" aria-hidden="true" focusable="false"><path d="M20 45 Q20 15 50 15 Q80 15 80 45 Z" fill="#5A2210"></path><path d="M20 47 H80 V52 Q72 52 70 60 Q68 52 60 52 H40 Q36 52 34 58 Q32 52 20 52Z" fill="#F5B82E"></path><rect x="18" y="53" width="64" height="9" rx="4" fill="#5A2210"></rect><path d="M22 64 H78 Q78 76 66 76 H34 Q22 76 22 64Z" fill="#5A2210"></path><g fill="none" stroke="#5A2210" stroke-width="8" stroke-linecap="round"><path d="M20 50 Q6 50 7 34"></path><path d="M80 50 Q94 50 93 34"></path><path d="M40 76 L38 88"></path><path d="M60 76 L62 88"></path></g><g fill="#5A2210"><circle cx="11" cy="42" r="6"></circle><circle cx="89" cy="42" r="6"></circle><circle cx="7" cy="28" r="6"></circle><circle cx="93" cy="28" r="6"></circle></g><g fill="#E5BC6C"><ellipse cx="40" cy="28" rx="2.5" ry="1.5"></ellipse><ellipse cx="52" cy="23" rx="2.5" ry="1.5"></ellipse><ellipse cx="62" cy="31" rx="2.5" ry="1.5"></ellipse></g></svg></span></button>
 </section>
 
 <svg class="zigzag" aria-hidden="true" width="100%" height="18"><pattern id="zz1" width="24" height="18" patternUnits="userSpaceOnUse"><path d="M0 0 L12 18 L24 0Z" fill="#E5BC6C"></path></pattern><rect width="100%" height="18" fill="#8A4E1A"></rect><rect width="100%" height="18" fill="url(#zz1)"></rect></svg>
@@ -64,11 +64,11 @@
 <p class="vibe__lead">焼いて、潰して、積み上げる。</p>
 </div>
 <div class="vibe__grid">
-<figure class="vibe-photo vibe-photo--1"><img src="assets/img/vibe-01-grill.webp" width="900" height="1125" loading="lazy" alt="鉄板の上で、パティをヘラで押しつぶして焼く手元"></figure>
-<figure class="vibe-photo vibe-photo--2"><img src="assets/img/vibe-02-bag.webp" width="900" height="1125" loading="lazy" alt="店頭で、バーガーの入った紙袋を受け取る手元"></figure>
-<figure class="vibe-photo vibe-photo--3"><img src="assets/img/vibe-03-bite.webp" width="900" height="1125" loading="lazy" alt="外で、チーズの垂れるバーガーにかぶりつく男性"></figure>
-<figure class="vibe-photo vibe-photo--4"><img src="assets/img/vibe-04-shop.webp" width="900" height="1125" loading="lazy" alt="ロゴ入りのひさしと黒板メニューのある、お店の外観"></figure>
-<figure class="vibe-photo vibe-photo--5"><img src="assets/img/vibe-05-staff.webp" width="900" height="1125" loading="lazy" alt="鉄板でパティを返すスタッフ"></figure>
+<figure class="vibe-photo vibe-photo--1"><img src="assets/img/vibe-01-grill.webp" srcset="assets/img/vibe-01-grill-600.webp 600w, assets/img/vibe-01-grill.webp 900w" sizes="(max-width: 760px) 50vw, 20vw" width="900" height="1125" loading="lazy" alt="鉄板の上で、パティをヘラで押しつぶして焼く手元"></figure>
+<figure class="vibe-photo vibe-photo--2"><img src="assets/img/vibe-02-bag.webp" srcset="assets/img/vibe-02-bag-600.webp 600w, assets/img/vibe-02-bag.webp 900w" sizes="(max-width: 760px) 50vw, 20vw" width="900" height="1125" loading="lazy" alt="店頭で、バーガーの入った紙袋を受け取る手元"></figure>
+<figure class="vibe-photo vibe-photo--3"><img src="assets/img/vibe-03-bite.webp" srcset="assets/img/vibe-03-bite-600.webp 600w, assets/img/vibe-03-bite.webp 900w" sizes="(max-width: 760px) 50vw, 20vw" width="900" height="1125" loading="lazy" alt="外で、チーズの垂れるバーガーにかぶりつく男性"></figure>
+<figure class="vibe-photo vibe-photo--4"><img src="assets/img/vibe-04-shop.webp" srcset="assets/img/vibe-04-shop-600.webp 600w, assets/img/vibe-04-shop.webp 900w" sizes="(max-width: 760px) 50vw, 20vw" width="900" height="1125" loading="lazy" alt="ロゴ入りのひさしと黒板メニューのある、お店の外観"></figure>
+<figure class="vibe-photo vibe-photo--5"><img src="assets/img/vibe-05-staff.webp" srcset="assets/img/vibe-05-staff-600.webp 600w, assets/img/vibe-05-staff.webp 900w" sizes="(max-width: 760px) 50vw, 20vw" width="900" height="1125" loading="lazy" alt="鉄板でパティを返すスタッフ"></figure>
 <div class="vibe__sticker" aria-hidden="true">JUICY!</div>
 </div>
 </div>
@@ -90,19 +90,20 @@
 <h2 class="sec-title">OUR BURGERS</h2>
 <p class="sec-lead">看板バーガー4種。<br class="sp-br">カードを押すと、中身と栄養がわかる。</p>
 </div>
-<div class="mview">
+<div class="mview" id="menu-track">
 <div class="track">
-<div class="cw" style="--bg:#D9472B;--fg:#FFF1D6"><div class="back" aria-hidden="true"></div><button class="card" type="button" data-item="0" aria-label="THE BEEFCAKE の詳しい情報を開く"><span class="card__tag">OUR SIGNATURE SMASH</span><span class="card__name">THE<br>BEEFCAKE</span><img class="card__photo" src="assets/img/menu-beefcake.webp" width="600" height="600" loading="lazy" alt=""><span class="card__foot"><span class="card__price">¥1,500</span><span class="card__plus" aria-hidden="true">+</span></span></button></div>
+<div class="cw" style="--bg:#C43D22;--fg:#FFF1D6"><div class="back" aria-hidden="true"></div><button class="card" type="button" data-item="0" aria-label="THE BEEFCAKE の詳しい情報を開く"><span class="card__tag">OUR SIGNATURE SMASH</span><span class="card__name">THE<br>BEEFCAKE</span><img class="card__photo" src="assets/img/menu-beefcake.webp" width="600" height="600" loading="lazy" alt=""><span class="card__foot"><span class="card__price">¥1,500</span><span class="card__plus" aria-hidden="true">+</span></span></button></div>
 <div class="cw" style="--bg:#F5B82E;--fg:#5A2210"><div class="back" aria-hidden="true"></div><button class="card" type="button" data-item="1" aria-label="CHEESE PUMP の詳しい情報を開く"><span class="card__tag">CHEESE, BUT LEAN</span><span class="card__name">CHEESE<br>PUMP</span><img class="card__photo" src="assets/img/menu-cheese.webp" width="600" height="600" loading="lazy" alt=""><span class="card__foot"><span class="card__price">¥1,400</span><span class="card__plus" aria-hidden="true">+</span></span></button></div>
 <div class="cw" style="--bg:#3B6E2F;--fg:#E8F0B0"><div class="back" aria-hidden="true"></div><button class="card" type="button" data-item="2" aria-label="FLEX FISH の詳しい情報を開く"><span class="card__tag">GRILLED, NOT FRIED</span><span class="card__name">FLEX<br>FISH</span><img class="card__photo" src="assets/img/menu-fish.webp" width="600" height="600" loading="lazy" alt=""><span class="card__foot"><span class="card__price">¥1,300</span><span class="card__plus" aria-hidden="true">+</span></span></button></div>
-<div class="cw" style="--bg:#EE7A33;--fg:#5A2210"><div class="back" aria-hidden="true"></div><button class="card" type="button" data-item="3" aria-label="SPICY BULK の詳しい情報を開く"><span class="card__tag">DOUBLE MEAT. DOUBLE HEAT.</span><span class="card__name">SPICY<br>BULK</span><img class="card__photo" src="assets/img/menu-spicy.webp" width="600" height="600" loading="lazy" alt=""><span class="card__foot"><span class="card__price">¥1,700</span><span class="card__plus" aria-hidden="true">+</span></span></button></div>
+<div class="cw" style="--bg:#EE7A33;--fg:#5A2210;--tag:#4A1A0A"><div class="back" aria-hidden="true"></div><button class="card" type="button" data-item="3" aria-label="SPICY BULK の詳しい情報を開く"><span class="card__tag">DOUBLE MEAT. DOUBLE HEAT.</span><span class="card__name">SPICY<br>BULK</span><img class="card__photo" src="assets/img/menu-spicy.webp" width="600" height="600" loading="lazy" alt=""><span class="card__foot"><span class="card__price">¥1,700</span><span class="card__plus" aria-hidden="true">+</span></span></button></div>
 <!-- ここから下は、途切れずに流すための2周目（読み上げ・Tab では飛ばす） -->
-<div class="cw is-clone" aria-hidden="true" style="--bg:#D9472B;--fg:#FFF1D6"><div class="back"></div><button class="card" type="button" data-item="0" tabindex="-1"><span class="card__tag">OUR SIGNATURE SMASH</span><span class="card__name">THE<br>BEEFCAKE</span><img class="card__photo" src="assets/img/menu-beefcake.webp" width="600" height="600" loading="lazy" alt=""><span class="card__foot"><span class="card__price">¥1,500</span><span class="card__plus">+</span></span></button></div>
+<div class="cw is-clone" aria-hidden="true" style="--bg:#C43D22;--fg:#FFF1D6"><div class="back"></div><button class="card" type="button" data-item="0" tabindex="-1"><span class="card__tag">OUR SIGNATURE SMASH</span><span class="card__name">THE<br>BEEFCAKE</span><img class="card__photo" src="assets/img/menu-beefcake.webp" width="600" height="600" loading="lazy" alt=""><span class="card__foot"><span class="card__price">¥1,500</span><span class="card__plus">+</span></span></button></div>
 <div class="cw is-clone" aria-hidden="true" style="--bg:#F5B82E;--fg:#5A2210"><div class="back"></div><button class="card" type="button" data-item="1" tabindex="-1"><span class="card__tag">CHEESE, BUT LEAN</span><span class="card__name">CHEESE<br>PUMP</span><img class="card__photo" src="assets/img/menu-cheese.webp" width="600" height="600" loading="lazy" alt=""><span class="card__foot"><span class="card__price">¥1,400</span><span class="card__plus">+</span></span></button></div>
 <div class="cw is-clone" aria-hidden="true" style="--bg:#3B6E2F;--fg:#E8F0B0"><div class="back"></div><button class="card" type="button" data-item="2" tabindex="-1"><span class="card__tag">GRILLED, NOT FRIED</span><span class="card__name">FLEX<br>FISH</span><img class="card__photo" src="assets/img/menu-fish.webp" width="600" height="600" loading="lazy" alt=""><span class="card__foot"><span class="card__price">¥1,300</span><span class="card__plus">+</span></span></button></div>
-<div class="cw is-clone" aria-hidden="true" style="--bg:#EE7A33;--fg:#5A2210"><div class="back"></div><button class="card" type="button" data-item="3" tabindex="-1"><span class="card__tag">DOUBLE MEAT. DOUBLE HEAT.</span><span class="card__name">SPICY<br>BULK</span><img class="card__photo" src="assets/img/menu-spicy.webp" width="600" height="600" loading="lazy" alt=""><span class="card__foot"><span class="card__price">¥1,700</span><span class="card__plus">+</span></span></button></div>
+<div class="cw is-clone" aria-hidden="true" style="--bg:#EE7A33;--fg:#5A2210;--tag:#4A1A0A"><div class="back"></div><button class="card" type="button" data-item="3" tabindex="-1"><span class="card__tag">DOUBLE MEAT. DOUBLE HEAT.</span><span class="card__name">SPICY<br>BULK</span><img class="card__photo" src="assets/img/menu-spicy.webp" width="600" height="600" loading="lazy" alt=""><span class="card__foot"><span class="card__price">¥1,700</span><span class="card__plus">+</span></span></button></div>
 </div>
 </div>
+<div class="menu__ctrl"><button class="motion-toggle" type="button" aria-controls="menu-track" aria-pressed="false" data-motion-toggle><span class="motion-toggle__icon" aria-hidden="true">❚❚</span><span class="motion-toggle__text">動きを止める</span></button></div>
 </section>
 
 <svg class="zigzag" aria-hidden="true" width="100%" height="18"><pattern id="zz3" width="24" height="18" patternUnits="userSpaceOnUse"><path d="M0 0 L12 18 L24 0Z" fill="#E5BC6C"></path></pattern><rect width="100%" height="18" fill="#8A4E1A"></rect><rect width="100%" height="18" fill="url(#zz3)"></rect></svg>
@@ -135,22 +136,22 @@
 <div class="build__stack">
 <div class="brow brow--start">
 <div></div>
-<figure class="build-photo"><img src="assets/img/build-01-bun.webp" width="900" height="314" loading="lazy" alt="下のバンズ"></figure>
+<figure class="build-photo"><img src="assets/img/build-01-bun.webp" srcset="assets/img/build-01-bun-600.webp 600w, assets/img/build-01-bun.webp 900w" sizes="(max-width: 760px) 280px, 360px" width="900" height="314" loading="lazy" alt="下のバンズ"></figure>
 <p class="build__start">START ↑</p>
 </div>
 <div class="brow">
 <div class="btxt btxt--l"><span class="btxt__en">PATTY</span><h3 class="band-title">脂の少ない肉と魚を選ぶ</h3><p>赤身ビーフ、鶏むね肉、白身魚。<br>うまみはそのまま、脂は控えめ。</p></div>
-<figure class="build-photo"><img src="assets/img/build-02-patty.webp" width="900" height="315" loading="lazy" alt="焼いた厚めの赤身パティ"></figure>
+<figure class="build-photo"><img src="assets/img/build-02-patty.webp" srcset="assets/img/build-02-patty-600.webp 600w, assets/img/build-02-patty.webp 900w" sizes="(max-width: 760px) 280px, 360px" width="900" height="315" loading="lazy" alt="焼いた厚めの赤身パティ"></figure>
 <div></div>
 </div>
 <div class="brow">
 <div></div>
-<figure class="build-photo"><img src="assets/img/build-03-smash.webp" width="900" height="250" loading="lazy" alt="押しつぶして焼いた、ふちがカリカリのパティ"></figure>
+<figure class="build-photo"><img src="assets/img/build-03-smash.webp" srcset="assets/img/build-03-smash-600.webp 600w, assets/img/build-03-smash.webp 900w" sizes="(max-width: 760px) 280px, 360px" width="900" height="250" loading="lazy" alt="押しつぶして焼いた、ふちがカリカリのパティ"></figure>
 <div class="btxt btxt--r"><span class="btxt__en">SMASH</span><h3 class="band-title">鉄板で押しつぶして焼く</h3><p>ふちはカリッと香ばしく。<br>余分な脂は鉄板に落ちていく。</p></div>
 </div>
 <div class="brow">
 <div class="btxt btxt--l"><span class="btxt__en">CHEESE &amp; SAUCE</span><h3 class="band-title">チーズとソースは量を決める</h3><p>かけ放題にしないから、<br>味も数字もブレない。</p></div>
-<figure class="build-photo"><img src="assets/img/build-04-top.webp" width="900" height="455" loading="lazy" alt="チーズとソースをのせた上のバンズ"></figure>
+<figure class="build-photo"><img src="assets/img/build-04-top.webp" srcset="assets/img/build-04-top-600.webp 600w, assets/img/build-04-top.webp 900w" sizes="(max-width: 760px) 280px, 360px" width="900" height="455" loading="lazy" alt="チーズとソースをのせた上のバンズ"></figure>
 <div></div>
 </div>
 <div class="build__done"><div class="build__done-badge"><span class="build__done-en">COMPLETE!</span><span class="build__done-ja">BEEFCAKE、完成。</span></div></div>
@@ -195,7 +196,7 @@
 <p>お店で名前を伝えて、熱いうちに。</p>
 </div>
 </div>
-<a class="btn-pill btn-pill--lg" href="#takeout" data-order>ネットで注文する <span aria-hidden="true">→</span></a>
+<button class="btn-pill btn-pill--lg" type="button" data-order aria-haspopup="dialog">ネットで注文する <span aria-hidden="true">→</span></button>
 </div>
 </section>
 
@@ -223,13 +224,13 @@
 <svg viewBox="0 0 100 92" width="140" height="129" aria-hidden="true"><path d="M20 45 Q20 15 50 15 Q80 15 80 45 Z" fill="#FFF1D6"></path><path d="M20 47 H80 V52 Q72 52 70 60 Q68 52 60 52 H40 Q36 52 34 58 Q32 52 20 52Z" fill="#F5B82E"></path><rect x="18" y="53" width="64" height="9" rx="4" fill="#FFF1D6"></rect><path d="M22 64 H78 Q78 76 66 76 H34 Q22 76 22 64Z" fill="#FFF1D6"></path><g fill="none" stroke="#FFF1D6" stroke-width="8" stroke-linecap="round"><path d="M20 50 Q6 50 7 34"></path><path d="M80 50 Q94 50 93 34"></path><path d="M40 76 L38 88"></path><path d="M60 76 L62 88"></path></g><g fill="#FFF1D6"><circle cx="11" cy="42" r="6"></circle><circle cx="89" cy="42" r="6"></circle><circle cx="7" cy="28" r="6"></circle><circle cx="93" cy="28" r="6"></circle></g><g fill="#5A2210"><ellipse cx="40" cy="28" rx="2.5" ry="1.5"></ellipse><ellipse cx="52" cy="23" rx="2.5" ry="1.5"></ellipse><ellipse cx="62" cy="31" rx="2.5" ry="1.5"></ellipse></g></svg>
 <p class="site-footer__words" aria-hidden="true">BEEFCAKE<br><span>BURGER</span></p>
 </div>
-<a class="btn-pill btn-pill--lg" href="#takeout" data-order>ネットで注文する <span aria-hidden="true">→</span></a>
+<button class="btn-pill btn-pill--lg" type="button" data-order aria-haspopup="dialog">ネットで注文する <span aria-hidden="true">→</span></button>
 <p class="site-footer__copy">© BEEFCAKE BURGER<br class="sp-br"><span class="nowrap">（架空のお店／ポートフォリオ作品）</span></p>
 </footer>
 
 <!-- スマホのときだけ、画面の下に固定 -->
 <div class="fixed-cta">
-<a class="btn-pill" href="#takeout" data-order>ネットで注文する <span aria-hidden="true">→</span></a>
+<button class="btn-pill" type="button" data-order aria-haspopup="dialog">ネットで注文する <span aria-hidden="true">→</span></button>
 </div>
 
 <!-- メニューの詳しい画面 -->
@@ -244,7 +245,7 @@
 <p class="modal__desc" id="mm-desc"></p>
 <div class="modal__block"><h3>使っている食材</h3><ul class="modal__ing" id="mm-ing"></ul></div>
 <div class="modal__block"><h3>アレルギー（仮）</h3><ul class="modal__alg" id="mm-alg"></ul></div>
-<a class="modal__order" href="#takeout" data-order>これをテイクアウト注文</a>
+<button class="modal__order" type="button" data-order aria-haspopup="dialog">これをテイクアウト注文</button>
 </div>
 </dialog>
 
