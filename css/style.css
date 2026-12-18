@@ -228,6 +228,10 @@ button { font: inherit; }
 }
 .fat-badge__label { font-family: 'Dela Gothic One', sans-serif; font-size: 16px; }
 .fat-badge__num { font-family: 'Lilita One', sans-serif; font-size: 58px; line-height: .9; }
+.protein__ratio {
+  grid-column: 1; margin: -12px 0 0; font-family: 'Dela Gothic One', sans-serif; font-size: 20px; color: #FFF1D6;
+}
+.protein__ratio-num { font-family: 'Lilita One', sans-serif; font-size: 40px; line-height: 1; color: #F5B82E; margin: 0 4px; }
 .protein__note { grid-column: 1 / -1; margin: 0; font-size: 14px; color: #E8D3B0; text-align: right; }
 
 /* 文字と数字を全部左に寄せて、右のバーガーを明るく見せる（はるとさんが①に決定） */
@@ -428,6 +432,8 @@ button { font: inherit; }
   .fat-badge__num, .protein--left .fat-badge__num { font-size: 38px; }
   .fat-badge__label, .protein--left .fat-badge__label { font-size: 13px; }
   .protein__note, .protein--left .protein__note { grid-column: 1; text-align: left; }
+  .protein__ratio { margin-top: -4px; font-size: 18px; }
+  .protein__ratio-num { font-size: 34px; }
   .protein--left .protein__shade {
     background: linear-gradient(180deg, rgba(60, 28, 8, .7) 0%, rgba(60, 28, 8, .6) 60%, rgba(60, 28, 8, .45) 100%);
   }
